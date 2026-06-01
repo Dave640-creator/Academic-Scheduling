@@ -1,0 +1,49 @@
+@model ScheduleItem
+<div class="card form-card">
+    <h2>Create Schedule</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+    <form method="post" class="grid two">
+        <div>
+            <label>Subject</label>
+            <input asp-for="Subject" />
+        </div>
+        <div>
+            <label>Instructor</label>
+            <select asp-for="Instructor">
+                @foreach (var item in ViewBag.Instructors)
+                {
+                    <option value="@item.Name">@item.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Room</label>
+            <select asp-for="Room">
+                @foreach (var item in ViewBag.Rooms)
+                {
+                    <option value="@item.Name">@item.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Day</label>
+            <select asp-for="Day">
+                <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+            </select>
+        </div>
+        <div>
+            <label>Start Time</label>
+            <input asp-for="StartTime" type="time" />
+        </div>
+        <div>
+            <label>End Time</label>
+            <input asp-for="EndTime" type="time" />
+        </div>
+        <div class="full">
+            <button class="btn" type="submit">Save Schedule</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,27 @@
+@model Instructor
+<div class="card form-card">
+    <h2>Add Instructor</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+    <form method="post" class="grid two">
+        <div>
+            <label>Name</label>
+            <input asp-for="Name" />
+        </div>
+        <div>
+            <label>Department</label>
+            <input asp-for="Department" />
+        </div>
+        <div>
+            <label>Status</label>
+            <select asp-for="Status"><option>Active</option><option>Inactive</option></select>
+        </div>
+        <div>
+            <label>Total Schedules</label>
+            <input asp-for="TotalSchedules" type="number" />
+        </div>
+        <div class="full"><button class="btn" type="submit">Save</button></div>
+    </form>
+</div>

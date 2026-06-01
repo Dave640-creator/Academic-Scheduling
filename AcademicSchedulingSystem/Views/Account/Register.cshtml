@@ -1,0 +1,28 @@
+@model User
+<div class="auth-wrap">
+    <form method="post" class="card auth-card">
+        <h2>Register Account</h2>
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+        <label>Full Name</label>
+        <input asp-for="FullName" required />
+        <label>Email</label>
+        <input asp-for="Email" type="email" required />
+        <label>Role</label>
+        <select asp-for="Role">
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Admin</option>
+        </select>
+        <label>Program / Department</label>
+        <input asp-for="ProgramOrDepartment" />
+        <label>Password</label>
+        <input asp-for="Password" type="password" required />
+        <label>Confirm Password</label>
+        <input name="confirmPassword" type="password" required />
+        <button class="btn" type="submit">Register</button>
+        <a asp-action="Login">Already have an account? Login</a>
+    </form>
+</div>

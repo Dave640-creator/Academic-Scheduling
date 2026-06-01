@@ -1,0 +1,27 @@
+@model Room
+<div class="card form-card">
+    <h2>Add Room</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+    <form method="post" class="grid two">
+        <div>
+            <label>Room Name</label>
+            <input asp-for="Name" />
+        </div>
+        <div>
+            <label>Capacity</label>
+            <input asp-for="Capacity" type="number" />
+        </div>
+        <div>
+            <label>Type</label>
+            <select asp-for="Type"><option>Lecture</option><option>Computer Lab</option><option>Laboratory</option></select>
+        </div>
+        <div>
+            <label>Status</label>
+            <select asp-for="Status"><option>Available</option><option>Maintenance</option></select>
+        </div>
+        <div class="full"><button class="btn" type="submit">Save</button></div>
+    </form>
+</div>

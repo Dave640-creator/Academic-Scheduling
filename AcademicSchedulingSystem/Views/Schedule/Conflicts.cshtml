@@ -1,0 +1,19 @@
+@model List<ScheduleItem>
+<div class="card">
+    <h2>Detected Conflicts</h2>
+    @if (!Model.Any())
+    {
+        <div class="empty">No conflict found.</div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="conflict-box">
+                <strong>@item.Subject</strong> - @item.Day @item.StartTime to @item.EndTime<br />
+                Instructor: @item.Instructor | Room: @item.Room<br />
+                <span class="badge danger">@item.ConflictMessage</span>
+            </div>
+        }
+    }
+</div>

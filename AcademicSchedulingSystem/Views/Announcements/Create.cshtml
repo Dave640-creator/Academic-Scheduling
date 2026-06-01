@@ -1,0 +1,20 @@
+@model Announcement
+<div class="card form-card">
+    <h2>Create Announcement</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+    <form method="post">
+        <label>Title</label>
+        <input asp-for="Title" />
+        <label>Message</label>
+        <textarea asp-for="Message" rows="5"></textarea>
+        <label>Target Users</label>
+        <select asp-for="TargetRole">
+            <option>Student</option>
+            <option>Teacher</option>
+        </select>
+        <button class="btn" type="submit">Publish</button>
+    </form>
+</div>

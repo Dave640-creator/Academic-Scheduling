@@ -1,0 +1,28 @@
+<div class="grid three">
+    <div class="card stat"><h3>@ViewBag.TotalSchedules</h3><p>Total Schedules</p></div>
+    <div class="card stat alert"><h3>@ViewBag.TotalConflicts</h3><p>Detected Conflicts</p></div>
+    <div class="card stat"><h3>@ViewBag.TotalAnnouncements</h3><p>Announcements</p></div>
+</div>
+
+<div class="grid two">
+    <section class="card">
+        <h2>Modules from the Use Case Diagram</h2>
+        <ul class="checklist">
+            <li>Login and Register Account</li>
+            <li>Create Schedule and Detect Conflict</li>
+            <li>View Schedule</li>
+            <li>Create and View Announcements</li>
+            <li>Create and View Reports</li>
+            <li>Room Management</li>
+            <li>Instructor Management</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Role-based Access</h2>
+        <p><strong>Student:</strong> View schedule, view announcements</p>
+        <p><strong>Teacher:</strong> View schedule, create announcements, create reports</p>
+        <p><strong>Admin:</strong> Create schedules, detect conflict, manage rooms, manage instructors, view reports</p>
+        <div class="note">Demo logins: admin@school.com / admin123, teacher@school.com / teacher123, student@school.com / student123</div>
+    </section>
+</div>

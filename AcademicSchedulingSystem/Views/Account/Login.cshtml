@@ -1,0 +1,16 @@
+<div class="auth-wrap">
+    <form method="post" class="card auth-card">
+        <h2>Login</h2>
+        <p class="muted">Student, Teacher, and Admin access</p>
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+        <label>Email</label>
+        <input type="email" name="email" required />
+        <label>Password</label>
+        <input type="password" name="password" required />
+        <button class="btn" type="submit">Login</button>
+        <a asp-action="Register">No account yet? Register here</a>
+    </form>
+</div>

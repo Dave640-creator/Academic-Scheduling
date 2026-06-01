@@ -1,0 +1,21 @@
+@model List<Instructor>
+<div class="card">
+    <div class="section-header">
+        <h2>Instructor Management</h2>
+        <a class="btn" asp-action="AddInstructor">Add Instructor</a>
+    </div>
+    <table>
+        <thead><tr><th>Name</th><th>Department</th><th>Status</th><th>Total Schedules</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Department</td>
+                <td>@item.Status</td>
+                <td>@item.TotalSchedules</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

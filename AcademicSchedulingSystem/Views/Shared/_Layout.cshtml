@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Scheduling System</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="sidebar">
+        <div>
+            <h2>ACSCDS</h2>
+            <p class="muted">Academic Scheduling & Conflict Detection</p>
+        </div>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+            <a asp-controller="Schedule" asp-action="Index">View Schedule</a>
+            <a asp-controller="Announcements" asp-action="Index">Announcements</a>
+            <a asp-controller="Reports" asp-action="Index">Reports</a>
+            <a asp-controller="Schedule" asp-action="Create">Create Schedule</a>
+            <a asp-controller="Schedule" asp-action="DetectConflicts">Detect Conflict</a>
+            <a asp-controller="Admin" asp-action="Rooms">Room Management</a>
+            <a asp-controller="Admin" asp-action="Instructors">Instructor Management</a>
+        </nav>
+    </div>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Academic Scheduling and Conflict Detection System</h1>
+                <p class="muted">Clean dashboard aligned with your use case diagram</p>
+            </div>
+            <div class="user-box">
+                <span>@Context.Session.GetString("FullName")</span>
+                <span class="role">@Context.Session.GetString("Role")</span>
+                @if (string.IsNullOrWhiteSpace(Context.Session.GetString("Role")))
+                {
+                    <a class="btn light" asp-controller="Account" asp-action="Login">Login</a>
+                }
+                else
+                {
+                    <a class="btn danger" asp-controller="Account" asp-action="Logout">Logout</a>
+                }
+            </div>
+        </header>
+        @RenderBody()
+    </main>
+</body>
+</html>

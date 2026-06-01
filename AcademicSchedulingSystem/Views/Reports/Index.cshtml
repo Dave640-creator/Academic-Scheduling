@@ -1,0 +1,30 @@
+@model List<ReportItem>
+<div class="card">
+    <div class="section-header">
+        <h2>Reports</h2>
+        <a class="btn" asp-action="Create">Generate Report</a>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty">No reports available.</div>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr><th>Type</th><th>Filter</th><th>Summary</th><th>Created</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ReportType</td>
+                    <td>@item.Filter</td>
+                    <td>@item.Summary</td>
+                    <td>@item.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>
